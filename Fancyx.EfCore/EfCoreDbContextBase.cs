@@ -1,8 +1,10 @@
 ﻿using Fancyx.Assemblies;
+using Fancyx.Core;
 using Fancyx.Core.Authorization;
 using Fancyx.Core.Interfaces;
 using Fancyx.EfCore.BaseEntity;
 using Fancyx.SnowflakeId;
+using Fancyx.Utils.Expressions;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
@@ -12,6 +14,7 @@ namespace Fancyx.EfCore
     {
         private static readonly Type _softDeleteType = typeof(IHasDeletionFlagProperty);
         private static readonly Type _onModelType = typeof(IDbContextOnModelCreating);
+        private static readonly Type _tenantType = typeof(ITenant);
 
         protected IServiceProvider ServiceProvider { get; }
 
@@ -39,10 +42,32 @@ namespace Fancyx.EfCore
         {
             foreach (var entityType in modelBuilder.Model.GetEntityTypes())
             {
-                var lambda = GetSoftDeleteQueryFitler(entityType.ClrType);
-                if (lambda == null) continue;
-                modelBuilder.Entity(entityType.ClrType).HasQueryFilter(lambda);
+                LambdaExpression? lambda = GetSoftDeleteQueryFitler(entityType.ClrType);
+                if (MultiTenancyVars.IsEnabled && _tenantType.IsAssignableFrom(entityType.ClrType))
+                {
+                    var parameter = Expression.Parameter(entityType.ClrType, "e");
+                    var property = Expression.Property(parameter, nameof(ITenant.TenantId));
+                    var tenantProviderExpression = Expression.Call(Expression.Constant(this), typeof(EfCoreDbContextBase).GetMethod(nameof(GetCurrentTenantId))!);
+                    var condition = Expression.Equal(property, tenantProviderExpression);
+                    lambda ??= Expression.Lambda(condition, parameter);
+                    if (lambda != null)
+                    {
+                        var filter2 = Expression.Lambda(condition, parameter);
+                        var parameter1 = lambda.Parameters[0];
+                        lambda = Expression.Lambda(Expression.AndAlso(new SwapVisitor(parameter1, filter2.Parameters[0]).Visit(lambda.Body)!, filter2.Body), filter2.Parameters);
+                    }
+                }
+
+                if (lambda != null)
+                {
+                    modelBuilder.Entity(entityType.ClrType).HasQueryFilter(lambda);
+                }
             }
+        }
+
+        public string? GetCurrentTenantId()
+        {
+            return TenantManager.Current;
         }
 
         public override int SaveChanges()

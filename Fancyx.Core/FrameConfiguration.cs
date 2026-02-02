@@ -116,7 +116,7 @@ namespace Fancyx.Core
                 await next();
             });
 
-            if (MultiTenancyConsts.IsEnabled)
+            if (MultiTenancyVars.IsEnabled)
             {
                 app.UseMiddleware<MultiTenancyMiddleware>();
             }

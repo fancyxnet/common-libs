@@ -4,11 +4,15 @@
 		<TargetFramework>net10.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
+		<Version>1.0.1</Version>
+		<Authors>hedonghua</Authors>
+		<Description>EFCore+MySql+Dapper通用包</Description>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<ProjectReference Include="..\Fancyx.Core\Fancyx.Core.csproj" />
 		<ProjectReference Include="..\Fancyx.SnowflakeId\Fancyx.SnowflakeId.csproj" />
+		<ProjectReference Include="..\Fancyx.Utils\Fancyx.Utils.csproj" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="Fancyx.Assemblies" Version="1.0.0" />
