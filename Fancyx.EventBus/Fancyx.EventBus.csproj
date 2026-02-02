@@ -4,6 +4,9 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+	<Version>1.0.1</Version>
+	<Authors>hedonghua</Authors>
+	<Description>DotNetCAP+Redis事件总线</Description>
   </PropertyGroup>
 
 	<ItemGroup>
@@ -15,6 +18,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\Fancyx.Core\Fancyx.Core.csproj" />
+		<PackageReference Include="Fancyx.Core" Version="1.0.1" />
 	</ItemGroup>
 </Project>

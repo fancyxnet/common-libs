@@ -4,10 +4,13 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+	<Version>1.0.1</Version>
+	<Authors>hedonghua</Authors>
+	<Description>对象存储</Description>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Fancyx.Core\Fancyx.Core.csproj" />
+	 <PackageReference Include="Fancyx.Core" Version="1.0.1" />
   </ItemGroup>
 
     <ItemGroup>
