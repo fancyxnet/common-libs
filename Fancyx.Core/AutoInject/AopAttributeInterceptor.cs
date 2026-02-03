@@ -14,7 +14,7 @@ namespace Fancyx.Core.AutoInject
         protected override async Task InterceptAsync(IInvocation invocation, IInvocationProceedInfo proceedInfo, Func<IInvocation, IInvocationProceedInfo, Task> proceed)
         {
             var attrs = invocation.MethodInvocationTarget?.GetCustomAttributes(typeof(AopAttributeBase), false);
-            if (attrs != null)
+            if (attrs != null && attrs.Length > 0)
             {
                 var realAttrs = new List<AopAttributeBase>();
                 foreach (var item in attrs)
@@ -61,7 +61,7 @@ namespace Fancyx.Core.AutoInject
         protected override async Task<TResult> InterceptAsync<TResult>(IInvocation invocation, IInvocationProceedInfo proceedInfo, Func<IInvocation, IInvocationProceedInfo, Task<TResult>> proceed)
         {
             var attrs = invocation.MethodInvocationTarget?.GetCustomAttributes(typeof(AopAttributeBase), false);
-            if (attrs != null)
+            if (attrs != null && attrs.Length > 0)
             {
                 var realAttrs = new List<AopAttributeBase>();
                 foreach (var item in attrs)

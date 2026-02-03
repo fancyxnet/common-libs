@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Demo/Demo.csproj" Id="db930f8e-eeee-43c4-9fc4-7397306509c2" />
   <Project Path="Fancyx.Cache/Fancyx.Cache.csproj" />
   <Project Path="Fancyx.Core/Fancyx.Core.csproj" />
   <Project Path="Fancyx.Consul/Fancyx.Consul.csproj" />
