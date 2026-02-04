@@ -1,18 +1,17 @@
 ﻿using StackExchange.Redis;
 
-namespace Fancyx.Cache
+namespace HC.Caching;
+
+public interface ICacheClient : IDatabase
 {
-    public interface ICacheClient : IDatabase
-    {
-        #region custom
-        Task SetAsync<T>(string key, T value, TimeSpan? expire = null);
+    #region custom
+    Task SetAsync<T>(string key, T value, TimeSpan? expire = null);
 
-        Task<T?> GetAsync<T>(string key);
+    Task<T?> GetAsync<T>(string key);
 
-        Task<string[]?> KeyPatternAsync(string pattern, int count = 100);
+    Task<string[]?> KeyPatternAsync(string pattern, int count = 100);
 
-        Task KeyDeleteByPatternAsync(string pattern);
+    Task KeyDeleteByPatternAsync(string pattern);
 
-        #endregion
-    }
+    #endregion
 }
