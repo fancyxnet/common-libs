@@ -21,7 +21,7 @@
 	</ItemGroup>
 	<ItemGroup>
 	  <ProjectReference Include="..\Cracker.IdentityServer.Abstractions\Cracker.IdentityServer.Abstractions.csproj" />
-	  <ProjectReference Include="..\Fancyx.Core\Cracker.AspNetCore.csproj" />
+	  <ProjectReference Include="..\Cracker.AspNetCore\Cracker.AspNetCore.csproj" />
 	</ItemGroup>
 
 </Project>

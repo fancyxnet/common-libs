@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Fancyx.Core\Cracker.AspNetCore.csproj" />
+    <ProjectReference Include="..\Cracker.AspNetCore\Cracker.AspNetCore.csproj" />
   </ItemGroup>
 
 </Project>
