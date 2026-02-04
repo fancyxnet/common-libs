@@ -3,7 +3,7 @@
 using Amazon.S3;
 using Amazon.S3.Model;
 
-namespace Fancyx.Storage.S3
+namespace Cracker.Storage.S3
 {
     public class S3ObjectStorageService : IObjectStorageService
     {

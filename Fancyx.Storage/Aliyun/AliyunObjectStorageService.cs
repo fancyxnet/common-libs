@@ -1,7 +1,7 @@
 ﻿using Aliyun.OSS;
 using Aliyun.OSS.Common;
 
-namespace Fancyx.Storage.Aliyun
+namespace Cracker.Storage.Aliyun
 {
     internal class AliyunObjectStorageService : IObjectStorageService
     {

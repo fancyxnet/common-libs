@@ -1,7 +1,7 @@
-﻿namespace Fancyx.Consul
+﻿namespace Cracker.Consul;
+
+public static class ConsulConstant
 {
-    public static class ConsulConstant
-    {
-        public const string ConsulHealthUrl = "/ConsulHealth";
-    }
+    public const string ConsulHealthUrl = "/ConsulHealth";
+    public const string NodeServer = "NODE_SERVER";
 }

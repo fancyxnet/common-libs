@@ -1,4 +1,4 @@
-﻿namespace Fancyx.Storage.Local
+﻿namespace Cracker.Storage.Local
 {
     /// <summary>
     /// 本地服务器文件存储

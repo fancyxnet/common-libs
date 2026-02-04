@@ -1,8 +1,8 @@
-﻿using Demo.Service;
-using Fancyx.Core.AutoInject;
-using Fancyx.Core.Context;
+﻿using A.Demo.Service;
+using Cracker.AspNetCore.AutoInject;
+using Cracker.AspNetCore.Context;
 
-namespace Demo
+namespace A.Demo
 {
     public class DemoModule : ModuleBase
     {

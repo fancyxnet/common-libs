@@ -1,9 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
-namespace Fancyx.EfCore
+namespace Cracker.EfCore;
+
+public interface IDbContextOnModelCreating
 {
-    public interface IDbContextOnModelCreating
-    {
-        void OnModelCreating(ModelBuilder modelBuilder);
-    }
+    void OnModelCreating(ModelBuilder modelBuilder);
 }

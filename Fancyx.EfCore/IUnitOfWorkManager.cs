@@ -1,9 +1,8 @@
 ﻿using System.Data;
 
-namespace Fancyx.EfCore
+namespace Cracker.EfCore;
+
+public interface IUnitOfWorkManager
 {
-    public interface IUnitOfWorkManager
-    {
-        Task<IUnitOfWork> BeginAsync(IsolationLevel isolationLevel = IsolationLevel.ReadCommitted);
-    }
+    Task<IUnitOfWork> BeginAsync(IsolationLevel isolationLevel = IsolationLevel.ReadCommitted);
 }

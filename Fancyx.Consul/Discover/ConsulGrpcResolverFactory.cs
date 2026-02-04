@@ -1,11 +1,10 @@
 ﻿using Grpc.Net.Client.Balancer;
 
-namespace Fancyx.Consul.Discover
-{
-    public class ConsulGrpcResolverFactory(ConsulHelper consulHelper) : ResolverFactory
-    {
-        public override string Name => "consul";
+namespace Cracker.Consul.Discover;
 
-        public override Resolver Create(ResolverOptions options) => new ConsulGrpcResolver(options.Address, consulHelper, options.LoggerFactory);
-    }
+public class ConsulGrpcResolverFactory(ConsulHelper consulHelper) : ResolverFactory
+{
+    public override string Name => "consul";
+
+    public override Resolver Create(ResolverOptions options) => new ConsulGrpcResolver(options.Address, consulHelper, options.LoggerFactory);
 }

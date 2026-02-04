@@ -1,4 +1,4 @@
-﻿namespace Fancyx.Core.Interfaces
+﻿namespace Cracker.AspNetCore.Interfaces
 {
     public interface IScopedDependency
     {

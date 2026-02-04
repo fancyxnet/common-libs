@@ -1,4 +1,4 @@
-﻿namespace Demo.Service
+﻿namespace A.Demo.Service
 {
     public interface IUserService
     {

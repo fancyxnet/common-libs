@@ -1,6 +1,6 @@
-﻿using Fancyx.Core.Context;
+﻿using Cracker.AspNetCore.Context;
 
-namespace Fancyx.Core.AutoInject
+namespace Cracker.AspNetCore.AutoInject
 {
     public abstract class ModuleBase
     {

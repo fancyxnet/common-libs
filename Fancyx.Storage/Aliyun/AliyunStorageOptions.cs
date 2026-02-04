@@ -1,4 +1,6 @@
-﻿namespace Fancyx.Storage.Aliyun
+﻿using Cracker.Storage;
+
+namespace Cracker.Storage.Aliyun
 {
     public class AliyunStorageOptions : StorageOptions
     {

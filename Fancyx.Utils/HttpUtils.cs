@@ -1,39 +1,17 @@
-﻿using Microsoft.AspNetCore.Http;
-using System.Net;
+﻿using System.Net;
 
-namespace Cracker.Utils
+namespace Cracker.Utils;
+
+public static class HttpUtils
 {
-    public static class HttpUtils
+    public static string? GetBrowserByUA(string? userAgent)
     {
-        public static string? GetBrowserByUA(string? userAgent)
-        {
-            var parser = UAParser.Parser.GetDefault().Parse(userAgent);
-            return parser.String;
-        }
+        var parser = UAParser.Parser.GetDefault().Parse(userAgent);
+        return parser.String;
+    }
 
-        public static string? GetIp(HttpContext context)
-        {
-            var header = context.Request.Headers;
-            string? ip;
-            if (header.TryGetValue("X-Real-IP", out var realIp))
-            {
-                ip = realIp;
-            }
-            else if (header.TryGetValue("X-Forwarded-For", out var forwardFor))
-            {
-                ip = forwardFor;
-            }
-            else
-            {
-                ip = context.Connection.RemoteIpAddress?.ToString();
-            }
-            return ip;
-        }
-
-        public static bool IsValidIP(string ipString)
-        {
-            return IPAddress.TryParse(ipString, out IPAddress? address) &&
-                   address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork;
-        }
+    public static bool IsValidIP(string ipString)
+    {
+        return IPAddress.TryParse(ipString, out IPAddress? address) && address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork;
     }
 }

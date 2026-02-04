@@ -1,10 +1,9 @@
-﻿namespace Fancyx.EfCore
+﻿namespace Cracker.EfCore;
+
+public interface IUnitOfWork : IDisposable, IAsyncDisposable
 {
-    public interface IUnitOfWork : IDisposable, IAsyncDisposable
-    {
-        Guid Id { get; }
-        bool IsCompleted { get; }
-        Task CommitAsync(bool autoSaveChange = true);
-        Task RollbackAsync();
-    }
+    Guid Id { get; }
+    bool IsCompleted { get; }
+    Task CommitAsync(bool autoSaveChange = true);
+    Task RollbackAsync();
 }

@@ -1,4 +1,6 @@
-﻿namespace Fancyx.Storage.Local
+﻿using Cracker.Storage;
+
+namespace Cracker.Storage.Local
 {
     public class LocalStorageOptions : StorageOptions
     {

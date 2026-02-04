@@ -1,4 +1,4 @@
-﻿namespace Fancyx.Core.AutoInject
+﻿namespace Cracker.AspNetCore.AutoInject
 {
     [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
     public class DependsOnAttribute : Attribute

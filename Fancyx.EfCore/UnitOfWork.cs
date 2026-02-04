@@ -1,84 +1,83 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 
-namespace Fancyx.EfCore
+namespace Cracker.EfCore;
+
+internal class UnitOfWork : IUnitOfWork
 {
-    internal class UnitOfWork : IUnitOfWork
+    private readonly IDbContextTransaction _contextTransaction;
+    private readonly DbContext _dbContext;
+    private bool _disposed;
+
+    public UnitOfWork(Guid id, IDbContextTransaction contextTransaction, DbContext dbContext)
     {
-        private readonly IDbContextTransaction _contextTransaction;
-        private readonly DbContext _dbContext;
-        private bool _disposed;
+        Id = id;
+        _contextTransaction = contextTransaction;
+        _dbContext = dbContext;
+    }
 
-        public UnitOfWork(Guid id, IDbContextTransaction contextTransaction, DbContext dbContext)
+    public Guid Id { get; }
+    public bool IsCompleted { get; private set; }
+
+    public async Task CommitAsync(bool autoSaveChange = true)
+    {
+        if (IsCompleted) return;
+
+        try
         {
-            Id = id;
-            _contextTransaction = contextTransaction;
-            _dbContext = dbContext;
+            if (autoSaveChange)
+            {
+                await _dbContext.SaveChangesAsync();
+            }
+            await _contextTransaction.CommitAsync();
         }
-
-        public Guid Id { get; }
-        public bool IsCompleted { get; private set; }
-
-        public async Task CommitAsync(bool autoSaveChange = true)
+        catch (Exception)
         {
-            if (IsCompleted) return;
-
-            try
-            {
-                if (autoSaveChange)
-                {
-                    await _dbContext.SaveChangesAsync();
-                }
-                await _contextTransaction.CommitAsync();
-            }
-            catch (Exception)
-            {
-                await RollbackAsync();
-                throw;
-            }
-            finally
-            {
-                IsCompleted = true;
-            }
+            await RollbackAsync();
+            throw;
         }
-
-        public async Task RollbackAsync()
+        finally
         {
-            if (IsCompleted) return;
-
-            await _contextTransaction.RollbackAsync();
             IsCompleted = true;
         }
+    }
 
-        public void Dispose()
+    public async Task RollbackAsync()
+    {
+        if (IsCompleted) return;
+
+        await _contextTransaction.RollbackAsync();
+        IsCompleted = true;
+    }
+
+    public void Dispose()
+    {
+        if (!_disposed)
         {
-            if (!_disposed)
+            // 如果没有显式提交或回滚，则回滚
+            if (!IsCompleted)
             {
-                // 如果没有显式提交或回滚，则回滚
-                if (!IsCompleted)
-                {
-                    _contextTransaction.Rollback();
-                    IsCompleted = true;
-                }
-
-                _contextTransaction.Dispose();
-                _disposed = true;
+                _contextTransaction.Rollback();
+                IsCompleted = true;
             }
+
+            _contextTransaction.Dispose();
+            _disposed = true;
         }
+    }
 
-        public async ValueTask DisposeAsync()
+    public async ValueTask DisposeAsync()
+    {
+        if (!_disposed)
         {
-            if (!_disposed)
+            // 如果没有显式提交或回滚，则回滚
+            if (!IsCompleted)
             {
-                // 如果没有显式提交或回滚，则回滚
-                if (!IsCompleted)
-                {
-                    await RollbackAsync();
-                }
-
-                await _contextTransaction.DisposeAsync();
-                _disposed = true;
+                await RollbackAsync();
             }
+
+            await _contextTransaction.DisposeAsync();
+            _disposed = true;
         }
     }
 }

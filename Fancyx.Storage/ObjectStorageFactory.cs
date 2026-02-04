@@ -1,10 +1,9 @@
-﻿using Fancyx.Storage.Aliyun;
-using Fancyx.Storage.Local;
-using Fancyx.Storage.S3;
-
+﻿using Cracker.Storage.Aliyun;
+using Cracker.Storage.Local;
+using Cracker.Storage.S3;
 using Microsoft.Extensions.Configuration;
 
-namespace Fancyx.Storage
+namespace Cracker.Storage
 {
     public class ObjectStorageFactory : IObjectStorageFactory
     {

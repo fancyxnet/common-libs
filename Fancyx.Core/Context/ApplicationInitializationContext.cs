@@ -1,27 +1,13 @@
 ﻿using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Routing;
 
-namespace Fancyx.Core.Context
+namespace Cracker.AspNetCore.Context;
+
+public class ApplicationInitializationContext
 {
-    public class ApplicationInitializationContext
+    internal ApplicationInitializationContext(WebApplication webApplication)
     {
-        internal ApplicationInitializationContext(WebApplication webApplication)
-        {
-            Application = webApplication;
-        }
-
-        private WebApplication Application { get; }
-
-        public IApplicationBuilder GetApplicationBuilder()
-        {
-            return Application;
-        }
-
-        public IWebHostEnvironment Environment => Application.Environment;
-
-        public IEndpointRouteBuilder Endpoint => Application;
-
-        public IServiceProvider ServiceProvider => Application.Services;
+        Application = webApplication;
     }
+
+    public WebApplication Application { get; }
 }

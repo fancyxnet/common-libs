@@ -1,4 +1,4 @@
-﻿namespace Fancyx.Storage
+﻿namespace Cracker.Storage
 {
     public abstract class StorageOptions
     {

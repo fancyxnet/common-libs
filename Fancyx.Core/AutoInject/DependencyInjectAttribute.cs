@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
-namespace Fancyx.Core.AutoInject
+namespace Cracker.AspNetCore.AutoInject
 {
     /// <summary>
     /// 自动注入，标记此特性的类会被自动注册到依赖注入容器中 <br/>

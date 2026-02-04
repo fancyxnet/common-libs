@@ -2,62 +2,61 @@
 
 using Microsoft.Extensions.Logging;
 
-namespace Fancyx.Consul.Discover
+namespace Cracker.Consul.Discover;
+
+public class ConsulGrpcResolver : PollingResolver
 {
-    public class ConsulGrpcResolver : PollingResolver
+    private readonly Uri _uri;
+    private readonly ConsulHelper _consulHelper;
+    private readonly ILogger _logger;
+    private readonly TimeSpan _refreshInterval = TimeSpan.FromSeconds(30);
+    private Timer? _timer;
+
+    public ConsulGrpcResolver(Uri uri, ConsulHelper consulHelper, ILoggerFactory loggerFactory):base(loggerFactory)
     {
-        private readonly Uri _uri;
-        private readonly ConsulHelper _consulHelper;
-        private readonly ILogger _logger;
-        private readonly TimeSpan _refreshInterval = TimeSpan.FromSeconds(30);
-        private Timer? _timer;
+        _uri = uri;
+        _consulHelper = consulHelper;
+        _logger = loggerFactory.CreateLogger<ConsulGrpcResolver>();
+    }
 
-        public ConsulGrpcResolver(Uri uri, ConsulHelper consulHelper, ILoggerFactory loggerFactory):base(loggerFactory)
+    protected override async Task ResolveAsync(CancellationToken cancellationToken)
+    {
+        var nodes = await _consulHelper.GetAllNodes(_uri.Host);
+        var balancerAddresses = new List<BalancerAddress>();
+        nodes.ForEach(node =>
         {
-            _uri = uri;
-            _consulHelper = consulHelper;
-            _logger = loggerFactory.CreateLogger<ConsulGrpcResolver>();
-        }
+            balancerAddresses.Add(new BalancerAddress(node.Address, node.GrpcPort));
+        });
+        Listener(ResolverResult.ForResult(balancerAddresses));
+    }
 
-        protected override async Task ResolveAsync(CancellationToken cancellationToken)
+    protected override void OnStarted()
+    {
+        base.OnStarted();
+
+        if (_refreshInterval != Timeout.InfiniteTimeSpan)
         {
-            var nodes = await _consulHelper.GetAllNodes(_uri.Host);
-            var balancerAddresses = new List<BalancerAddress>();
-            nodes.ForEach(node =>
-            {
-                balancerAddresses.Add(new BalancerAddress(node.Address, node.GrpcPort));
-            });
-            Listener(ResolverResult.ForResult(balancerAddresses));
+            _timer = new Timer(OnTimerCallback, null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+            _timer.Change(_refreshInterval, _refreshInterval);
         }
+    }
 
-        protected override void OnStarted()
+    private void OnTimerCallback(object? state)
+    {
+        try
         {
-            base.OnStarted();
-
-            if (_refreshInterval != Timeout.InfiniteTimeSpan)
-            {
-                _timer = new Timer(OnTimerCallback, null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
-                _timer.Change(_refreshInterval, _refreshInterval);
-            }
+            Refresh();
         }
-
-        private void OnTimerCallback(object? state)
+        catch (Exception ex)
         {
-            try
-            {
-                Refresh();
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "ConsulGrpcResolver.OnTimerCallback");
-            }
+            _logger.LogError(ex, "ConsulGrpcResolver.OnTimerCallback");
         }
+    }
 
-        protected override void Dispose(bool disposing)
-        {
-            base.Dispose(disposing);
+    protected override void Dispose(bool disposing)
+    {
+        base.Dispose(disposing);
 
-            _timer?.Dispose();
-        }
+        _timer?.Dispose();
     }
 }

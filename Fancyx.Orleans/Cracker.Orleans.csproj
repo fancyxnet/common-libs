@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	<Version>9.2.1</Version>
+	<Authors>hedonghua</Authors>
+	<Description>Orleans配置,Redis集群,Redis存储,版本对应官方包版本</Description>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Orleans.Clustering.Redis" />
+		<PackageReference Include="Microsoft.Orleans.Persistence.Redis" />
+		<PackageReference Include="Microsoft.Orleans.Server" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<Version>2.0.0</Version>
+		<Authors>hedonghua</Authors>
+		<Description>EFCore+MySql+Dapper通用包</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Fancyx.SnowflakeId" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Fancyx.Assemblies" />
+		<PackageReference Include="Z.EntityFramework.Plus.EFCore" />
+		<PackageReference Include="Pomelo.EntityFrameworkCore.MySql" />
+		<PackageReference Include="EFCore.NamingConventions" />
+		<PackageReference Include="Dapper" />
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\Cracker.IdentityServer.Abstractions\Cracker.IdentityServer.Abstractions.csproj" />
+	  <ProjectReference Include="..\Fancyx.Core\Cracker.AspNetCore.csproj" />
+	</ItemGroup>
+
+</Project>

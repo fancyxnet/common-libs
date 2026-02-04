@@ -1,185 +1,183 @@
-﻿using Fancyx.Core.Interfaces;
-using Fancyx.EfCore.BaseEntity;
+﻿using Cracker.EfCore;
+using Cracker.EfCore.BaseEntity;
+using Cracker.IdentityServer.Abstractions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System.Data;
 using System.Linq.Expressions;
 
-namespace Fancyx.EfCore
+namespace Cracker.EfCore;
+
+public class BaseRepository<T> : IRepository<T> where T : class
 {
-    public class BaseRepository<T> : IRepository<T> where T : class
+    private static readonly Type _hasDeletionEntityType = typeof(IHasDeletionProperty);
+    private static readonly Type _hasDeletionFlagEntityType = typeof(IHasDeletionFlagProperty);
+    private static readonly Type _efCoreExtensionType = typeof(EfCoreExtension);
+    private static readonly Type _currentType = typeof(T);
+
+    public BaseRepository(DbContext context)
     {
-        private readonly ICurrentUser _currentUser;
-        private static readonly Type _hasDeletionEntityType = typeof(IHasDeletionProperty);
-        private static readonly Type _hasDeletionFlagEntityType = typeof(IHasDeletionFlagProperty);
-        private static readonly Type _efCoreExtensionType = typeof(EfCoreExtension);
-        private static readonly Type _currentType = typeof(T);
+        Context = context;
+    }
 
-        public BaseRepository(DbContext context, ICurrentUser currentUser)
+    protected DbContext Context { get; }
+    protected IDbConnection Connection => Context.Database.GetDbConnection();
+
+    public Task<bool> AnyAsync(Expression<Func<T, bool>> whereExpression)
+    {
+        return Context.Set<T>().AsNoTracking().AnyAsync(whereExpression);
+    }
+
+    public Task<int> CountAsync(Expression<Func<T, bool>> whereExpression)
+    {
+        return Context.Set<T>().AsNoTracking().CountAsync(whereExpression);
+    }
+
+    public async Task<int> DeleteAsync(Expression<Func<T, bool>> whereExpression)
+    {
+        var query = Context.Set<T>().AsNoTracking().Where(whereExpression);
+        if (_hasDeletionEntityType.IsAssignableFrom(_currentType))
         {
-            Context = context;
-            _currentUser = currentUser;
-        }
-
-        protected DbContext Context { get; }
-        protected IDbConnection Connection => Context.Database.GetDbConnection();
-
-        public Task<bool> AnyAsync(Expression<Func<T, bool>> whereExpression)
-        {
-            return Context.Set<T>().AsNoTracking().AnyAsync(whereExpression);
-        }
-
-        public Task<int> CountAsync(Expression<Func<T, bool>> whereExpression)
-        {
-            return Context.Set<T>().AsNoTracking().CountAsync(whereExpression);
-        }
-
-        public async Task<int> DeleteAsync(Expression<Func<T, bool>> whereExpression)
-        {
-            var query = Context.Set<T>().AsNoTracking().Where(whereExpression);
-            if (_hasDeletionEntityType.IsAssignableFrom(_currentType))
+            var softDeleteMethod = _efCoreExtensionType.GetMethod(nameof(EfCoreExtension.SoftDeleteAsync), System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+            if (softDeleteMethod != null)
             {
-                var softDeleteMethod = _efCoreExtensionType.GetMethod(nameof(EfCoreExtension.SoftDeleteAsync), System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
-                if (softDeleteMethod != null)
+                softDeleteMethod = softDeleteMethod.MakeGenericMethod(_currentType);
+                var task = (Task?)softDeleteMethod.Invoke(null, [query, UserManager.Current]);
+                if (task != null)
                 {
-                    softDeleteMethod = softDeleteMethod.MakeGenericMethod(_currentType);
-                    var task = (Task?)softDeleteMethod.Invoke(null, [query, _currentUser.Id]);
-                    if (task != null)
-                    {
-                        await task;
-                        return -1;
-                    }
+                    await task;
+                    return -1;
                 }
             }
-            return await query.ExecuteDeleteAsync();
         }
+        return await query.ExecuteDeleteAsync();
+    }
 
-        public Task<List<T>> GetListAsync(Expression<Func<T, bool>> whereExpression)
-        {
-            return Context.Set<T>().Where(whereExpression).ToListAsync();
-        }
+    public Task<List<T>> GetListAsync(Expression<Func<T, bool>> whereExpression)
+    {
+        return Context.Set<T>().Where(whereExpression).ToListAsync();
+    }
 
-        public IQueryable<T> GetQueryable()
-        {
-            return Context.Set<T>();
-        }
+    public IQueryable<T> GetQueryable()
+    {
+        return Context.Set<T>();
+    }
 
-        public async Task<int> InsertAsync(T entity, bool autoSave = true)
-        {
-            Context.Set<T>().Add(entity);
-            return autoSave ? await Context.SaveChangesAsync() : -1;
-        }
+    public async Task<int> InsertAsync(T entity, bool autoSave = true)
+    {
+        Context.Set<T>().Add(entity);
+        return autoSave ? await Context.SaveChangesAsync() : -1;
+    }
 
-        public async Task<int> InsertManyAsync(List<T> entities, bool autoSave = true)
+    public async Task<int> InsertManyAsync(List<T> entities, bool autoSave = true)
+    {
+        if (entities.Count > 500)
         {
-            if (entities.Count > 500)
+            var now = DateTime.Now;
+            foreach (var entity in entities)
             {
-                var now = DateTime.Now;
-                foreach (var entity in entities)
+                if (entity is IHasCreationProperty value)
                 {
-                    if (entity is IHasCreationProperty value)
-                    {
-                        value.CreatorId ??= _currentUser.Id;
-                        if (value.CreationTime == default) value.CreationTime = now;
-                    }
+                    value.CreatorId ??= UserManager.Current;
+                    if (value.CreationTime == default) value.CreationTime = now;
                 }
-                await Context.Set<T>().BulkInsertAsync(entities);
-                return entities.Count;
             }
-            Context.Set<T>().AddRange(entities);
-            return autoSave ? await Context.SaveChangesAsync() : -1;
+            await Context.Set<T>().BulkInsertAsync(entities);
+            return entities.Count;
         }
+        Context.Set<T>().AddRange(entities);
+        return autoSave ? await Context.SaveChangesAsync() : -1;
+    }
 
-        public Task<T?> GetAsync(Expression<Func<T, bool>> whereExpression)
+    public Task<T?> GetAsync(Expression<Func<T, bool>> whereExpression)
+    {
+        return Context.Set<T>().FirstOrDefaultAsync(whereExpression);
+    }
+
+    public ValueTask<T?> FindAsync<TKey>(TKey id)
+    {
+        return Context.Set<T>().FindAsync(id);
+    }
+
+    public async Task<int> UpdateAsync(T entity, bool autoSave = true)
+    {
+        if (Context.Entry(entity).State == EntityState.Detached)
         {
-            return Context.Set<T>().FirstOrDefaultAsync(whereExpression);
+            Context.Attach(entity);
+            Context.Entry(entity).State = EntityState.Modified;
         }
+        return autoSave ? await Context.SaveChangesAsync() : -1;
+    }
 
-        public ValueTask<T?> FindAsync<TKey>(TKey id)
+    public async Task<int> UpdateManyAsync(List<T> entities, bool autoSave = true)
+    {
+        if (entities.Count > 500)
         {
-            return Context.Set<T>().FindAsync(id);
-        }
-
-        public async Task<int> UpdateAsync(T entity, bool autoSave = true)
-        {
-            if (Context.Entry(entity).State == EntityState.Detached)
+            var now = DateTime.Now;
+            foreach (var entity in entities)
             {
-                Context.Attach(entity);
-                Context.Entry(entity).State = EntityState.Modified;
+                if (entity is IHasModificationProperty value)
+                {
+                    value.LastModifierId ??= UserManager.Current;
+                    if (value.LastModificationTime == default) value.LastModificationTime = now;
+                }
             }
-            return autoSave ? await Context.SaveChangesAsync() : -1;
+            await Context.Set<T>().BulkUpdateAsync(entities);
+            return entities.Count;
         }
+        Context.Set<T>().UpdateRange(entities);
+        return autoSave ? await Context.SaveChangesAsync() : -1;
+    }
 
-        public async Task<int> UpdateManyAsync(List<T> entities, bool autoSave = true)
+    public IQueryable<T> Where(Expression<Func<T, bool>> whereExpression)
+    {
+        return Context.Set<T>().Where(whereExpression);
+    }
+
+    public Task<List<T>> GetListAsync()
+    {
+        return Context.Set<T>().ToListAsync();
+    }
+
+    public async Task<int> DeleteAsync(T entity, bool autoSave = true)
+    {
+        if (entity is IHasDeletionProperty val)
         {
-            if (entities.Count > 500)
+            val.Delete(UserManager.Current.GetValueOrDefault());
+            var entry2 = Context.Entry(val);
+            if (entry2.State == EntityState.Detached)
             {
-                var now = DateTime.Now;
-                foreach (var entity in entities)
-                {
-                    if (entity is IHasModificationProperty value)
-                    {
-                        value.LastModifierId ??= _currentUser.Id;
-                        if (value.LastModificationTime == default) value.LastModificationTime = now;
-                    }
-                }
-                await Context.Set<T>().BulkUpdateAsync(entities);
-                return entities.Count;
-            }
-            Context.Set<T>().UpdateRange(entities);
-            return autoSave ? await Context.SaveChangesAsync() : -1;
-        }
-
-        public IQueryable<T> Where(Expression<Func<T, bool>> whereExpression)
-        {
-            return Context.Set<T>().Where(whereExpression);
-        }
-
-        public Task<List<T>> GetListAsync()
-        {
-            return Context.Set<T>().ToListAsync();
-        }
-
-        public async Task<int> DeleteAsync(T entity, bool autoSave = true)
-        {
-            if (entity is IHasDeletionProperty val)
-            {
-                val.Delete(_currentUser.Id.GetValueOrDefault());
-                var entry2 = Context.Entry(val);
-                if (entry2.State == EntityState.Detached)
-                {
-                    Context.Attach(val);
-                    entry2.Property(e => e.IsDeleted).IsModified = true;
-                    entry2.Property(e => e.DeleterId).IsModified = true;
-                    entry2.Property(e => e.DeletionTime).IsModified = true;
-                }
-                else
-                {
-                    SoftDeleteBeforeResetOtherProperty(entry2);
-                }
+                Context.Attach(val);
+                entry2.Property(e => e.IsDeleted).IsModified = true;
+                entry2.Property(e => e.DeleterId).IsModified = true;
+                entry2.Property(e => e.DeletionTime).IsModified = true;
             }
             else
             {
-                Context.Set<T>().Remove(entity);
+                SoftDeleteBeforeResetOtherProperty(entry2);
             }
-            return autoSave ? await Context.SaveChangesAsync() : -1;
         }
-
-        public IQueryable<T> AsNoTracking()
+        else
         {
-            return Context.Set<T>().AsNoTracking();
+            Context.Set<T>().Remove(entity);
         }
+        return autoSave ? await Context.SaveChangesAsync() : -1;
+    }
 
-        private static void SoftDeleteBeforeResetOtherProperty(EntityEntry entry)
+    public IQueryable<T> AsNoTracking()
+    {
+        return Context.Set<T>().AsNoTracking();
+    }
+
+    private static void SoftDeleteBeforeResetOtherProperty(EntityEntry entry)
+    {
+        foreach (var property in entry.Properties)
         {
-            foreach (var property in entry.Properties)
+            if (property.Metadata.Name != nameof(IHasDeletionFlagProperty.IsDeleted) &&
+                property.Metadata.Name != nameof(IHasDeletionProperty.DeleterId) &&
+                property.Metadata.Name != nameof(IHasDeletionProperty.DeletionTime))
             {
-                if (property.Metadata.Name != nameof(IHasDeletionFlagProperty.IsDeleted) &&
-                    property.Metadata.Name != nameof(IHasDeletionProperty.DeleterId) &&
-                    property.Metadata.Name != nameof(IHasDeletionProperty.DeletionTime))
-                {
-                    property.IsModified = false;
-                }
+                property.IsModified = false;
             }
         }
     }

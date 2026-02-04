@@ -1,6 +1,6 @@
-using Demo;
-using Demo.Service;
-using Fancyx.Core;
+using A.Demo;
+using A.Demo.Service;
+using Cracker.AspNetCore;
 using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);

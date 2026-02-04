@@ -1,7 +1,6 @@
-﻿namespace Fancyx.EfCore.BaseEntity
+﻿namespace Cracker.EfCore.BaseEntity;
+
+public interface IHasDeletionFlagProperty
 {
-    public interface IHasDeletionFlagProperty
-    {
-        bool IsDeleted { get; set; }
-    }
+    bool IsDeleted { get; set; }
 }

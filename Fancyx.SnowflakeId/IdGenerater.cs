@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Threading;
 
-namespace Fancyx.SnowflakeId
+namespace Cracker.SnowflakeId
 {
     public class IdGenerater
     {

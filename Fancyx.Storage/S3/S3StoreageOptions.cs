@@ -1,4 +1,4 @@
-﻿namespace Fancyx.Storage.S3
+﻿namespace Cracker.Storage.S3
 {
     public class S3StoreageOptions
     {

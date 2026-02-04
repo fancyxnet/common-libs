@@ -1,5 +1,4 @@
-﻿
-namespace Demo.Service
+﻿namespace A.Demo.Service
 {
     public class UserService : IUserService
     {
