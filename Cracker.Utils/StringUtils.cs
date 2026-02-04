@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Fancyx.Utils;
+namespace Cracker.Utils;
 
 public static partial class StringUtils
 {
