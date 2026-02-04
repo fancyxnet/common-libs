@@ -40,6 +40,7 @@ public static class IdentityServerServiceCollectionExtensions
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(options.Jwt.IssuerSigningKey))
                 };
             });
+        services.AddSingleton<TokenManager>();
 
         return services;
     }
