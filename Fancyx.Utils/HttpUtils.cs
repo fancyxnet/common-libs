@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using System.Net;
 
-namespace Fancyx.Utils
+namespace Cracker.Utils
 {
     public static class HttpUtils
     {

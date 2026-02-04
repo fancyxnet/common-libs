@@ -2,7 +2,7 @@
 using StackExchange.Redis.KeyspaceIsolation;
 using System.Diagnostics.CodeAnalysis;
 
-namespace HC.Caching;
+namespace Cracker.Caching;
 
 public class RedisHelper
 {

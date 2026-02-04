@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Fancyx.Utils
+namespace Cracker.Utils
 {
     /// <summary>
     /// 加密

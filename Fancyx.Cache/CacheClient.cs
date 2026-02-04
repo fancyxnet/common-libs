@@ -2,7 +2,7 @@
 using System.Net;
 using System.Text.Json;
 
-namespace HC.Caching;
+namespace Cracker.Caching;
 
 internal class CacheClient : ICacheClient
 {

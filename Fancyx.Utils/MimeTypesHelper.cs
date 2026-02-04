@@ -1,4 +1,4 @@
-namespace Fancyx.Utils
+namespace Cracker.Utils
 {
     public class MimeTypesHelper
     {

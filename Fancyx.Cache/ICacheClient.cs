@@ -1,6 +1,6 @@
 ﻿using StackExchange.Redis;
 
-namespace HC.Caching;
+namespace Cracker.Caching;
 
 public interface ICacheClient : IDatabase
 {

@@ -1,7 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace HC.Caching;
+namespace Cracker.Caching;
 
 public static class CachingServiceCollectionExtensions
 {

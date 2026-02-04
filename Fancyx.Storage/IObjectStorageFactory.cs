@@ -1,8 +1,6 @@
-﻿using Fancyx.Core.Interfaces;
-
-namespace Fancyx.Storage
+﻿namespace Fancyx.Storage
 {
-    public interface IObjectStorageFactory : ISingletonDependency
+    public interface IObjectStorageFactory
     {
         IObjectStorageService GetService(StorageType storageType, StorageOptions? options = null);
     }

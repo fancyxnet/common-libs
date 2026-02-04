@@ -1,7 +1,7 @@
 ﻿using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 
-namespace Fancyx.Utils
+namespace Cracker.Utils
 {
     public static class JsonUtils
     {

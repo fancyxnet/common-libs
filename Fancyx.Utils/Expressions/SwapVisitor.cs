@@ -1,6 +1,6 @@
 ﻿using System.Linq.Expressions;
 
-namespace Fancyx.Utils.Expressions
+namespace Cracker.Utils.Expressions
 {
     public class SwapVisitor : ExpressionVisitor
     {

@@ -1,4 +1,4 @@
-﻿namespace HC.Caching;
+﻿namespace Cracker.Caching;
 
 public class CacheClientOptions
 {

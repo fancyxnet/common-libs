@@ -4,14 +4,14 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-	<Version>1.0.1</Version>
+	<Version>2.0.0</Version>
 	<Authors>hedonghua</Authors>
 	<Description>Swagger文档增强，分组</Description>
   </PropertyGroup>
 
 
 	<ItemGroup>
-		<PackageReference Include="Swashbuckle.AspNetCore" Version="8.1.1" />
-		<PackageReference Include="Fancyx.Assemblies" Version="1.0.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore" />
+		<PackageReference Include="Fancyx.Assemblies" />
 	</ItemGroup>
 </Project>

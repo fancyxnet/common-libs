@@ -1,6 +1,6 @@
 <Solution>
   <Project Path="Demo/Demo.csproj" Id="db930f8e-eeee-43c4-9fc4-7397306509c2" />
-  <Project Path="Fancyx.Cache/HC.Caching.csproj" />
+  <Project Path="Fancyx.Cache/Cracker.Caching.csproj" />
   <Project Path="Fancyx.Consul/Fancyx.Consul.csproj" />
   <Project Path="Fancyx.Core/Fancyx.Core.csproj" />
   <Project Path="Fancyx.EfCore/Fancyx.EfCore.csproj" />
@@ -9,6 +9,6 @@
   <Project Path="Fancyx.Serilog/Fancyx.Serilog.csproj" />
   <Project Path="Fancyx.SnowflakeId/Fancyx.SnowflakeId.csproj" />
   <Project Path="Fancyx.Storage/Fancyx.Storage.csproj" />
-  <Project Path="Fancyx.Swagger/Fancyx.Swagger.csproj" />
-  <Project Path="Fancyx.Utils/Fancyx.Utils.csproj" />
+  <Project Path="Fancyx.Swagger/Cracker.Swagger.csproj" />
+  <Project Path="Fancyx.Utils/Cracker.Utils.csproj" />
 </Solution>
