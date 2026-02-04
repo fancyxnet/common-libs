@@ -6,7 +6,7 @@
 		<Nullable>enable</Nullable>
 		<Version>2.0.0</Version>
 		<Authors>hedonghua</Authors>
-		<Description>依赖注入,模块化,AOP</Description>
+		<Description>依赖注入,模块化,AOP,AutoMapper配置</Description>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -16,10 +16,10 @@
 	<ItemGroup>
 		<PackageReference Include="Castle.Core" />
 		<PackageReference Include="Castle.Core.AsyncInterceptor" />
-		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
 		<PackageReference Include="AutoMapper" />
 		<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" />
 		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" />
+		<PackageReference Include="Microsoft.IdentityModel.Tokens" />
 		<PackageReference Include="Scrutor" />
 	</ItemGroup>
 </Project>

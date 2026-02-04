@@ -4,49 +4,49 @@
     <!-- 启用中央包管理 -->
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
-  
   <!-- 在此定义所有包的版本 -->
   <ItemGroup>
     <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.2" />
-	<PackageVersion Include="Microsoft.Extensions.Caching.Abstractions" Version="10.0.2" />
-	<PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.2" />
-	<PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.2" />
-	<PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.2" />
-	<PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.2" />
-	<PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="10.0.2" />
-	<PackageVersion Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.9" />
-	<PackageVersion Include="Microsoft.AspNetCore.Http" Version="2.3.9" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.Abstractions" Version="10.0.2" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.2" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.2" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.2" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.2" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="10.0.2" />
+    <PackageVersion Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.9" />
+    <PackageVersion Include="Microsoft.AspNetCore.Http" Version="2.3.9" />
+    <PackageVersion Include="Microsoft.IdentityModel.Tokens" Version="7.1.2" />
     <PackageVersion Include="StackExchange.Redis" Version="2.9.11" />
-	<PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
-	<PackageVersion Include="UAParser" Version="3.1.47" />
-	<PackageVersion Include="Swashbuckle.AspNetCore" Version="8.1.1" />
-	<PackageVersion Include="Fancyx.Assemblies" Version="1.0.0" />
-	<PackageVersion Include="Aliyun.OSS.SDK.NetCore" Version="2.14.1" />
-	<PackageVersion Include="AWSSDK.S3" Version="4.0.18.2" />
-	<PackageVersion Include="Winton.Extensions.Configuration.Consul" Version="3.4.0" />
-	<PackageVersion Include="Consul" Version="1.7.14.7" />
-	<PackageVersion Include="Grpc.Net.Client" Version="2.64.0" />
+    <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageVersion Include="UAParser" Version="3.1.47" />
+    <PackageVersion Include="Swashbuckle.AspNetCore" Version="8.1.1" />
+    <PackageVersion Include="Fancyx.Assemblies" Version="1.0.0" />
+    <PackageVersion Include="Aliyun.OSS.SDK.NetCore" Version="2.14.1" />
+    <PackageVersion Include="AWSSDK.S3" Version="4.0.18.2" />
+    <PackageVersion Include="Winton.Extensions.Configuration.Consul" Version="3.4.0" />
+    <PackageVersion Include="Consul" Version="1.7.14.7" />
+    <PackageVersion Include="Grpc.Net.Client" Version="2.64.0" />
     <PackageVersion Include="Serilog.AspNetCore" Version="9.0.0" />
     <PackageVersion Include="Serilog.Sinks.Async" Version="1.5.0" />
     <PackageVersion Include="Elastic.Serilog.Sinks" Version="9.0.0" />
-	<PackageVersion Include="Microsoft.Orleans.Clustering.Redis" Version="9.2.1" />
-	<PackageVersion Include="Microsoft.Orleans.Persistence.Redis" Version="9.2.1" />
-	<PackageVersion Include="Microsoft.Orleans.Server" Version="9.2.1" />
-	<PackageVersion Include="DotNetCore.CAP" Version="8.4.0" />
-	<PackageVersion Include="DotNetCore.CAP.RedisStreams" Version="8.4.0" />
-	<PackageVersion Include="DotNetCore.CAP.Dashboard" Version="8.4.0" />
-	<PackageVersion Include="DotNetCore.CAP.MySql" Version="8.4.0" />
-	<PackageVersion Include="Fancyx.SnowflakeId" Version="1.0.0" />
+    <PackageVersion Include="Microsoft.Orleans.Clustering.Redis" Version="9.2.1" />
+    <PackageVersion Include="Microsoft.Orleans.Persistence.Redis" Version="9.2.1" />
+    <PackageVersion Include="Microsoft.Orleans.Server" Version="9.2.1" />
+    <PackageVersion Include="DotNetCore.CAP" Version="8.4.0" />
+    <PackageVersion Include="DotNetCore.CAP.RedisStreams" Version="8.4.0" />
+    <PackageVersion Include="DotNetCore.CAP.Dashboard" Version="8.4.0" />
+    <PackageVersion Include="DotNetCore.CAP.MySql" Version="8.4.0" />
+    <PackageVersion Include="Fancyx.SnowflakeId" Version="1.0.0" />
     <PackageVersion Include="Z.EntityFramework.Plus.EFCore" Version="9.103.9.3" />
     <PackageVersion Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0" />
     <PackageVersion Include="EFCore.NamingConventions" Version="9.0.0" />
     <PackageVersion Include="Dapper" Version="2.1.66" />
-	<PackageVersion Include="Castle.Core" Version="5.2.1" />
-	<PackageVersion Include="Castle.Core.AsyncInterceptor" Version="2.1.0" />
-	<PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.6" />
-	<PackageVersion Include="AutoMapper" Version="12.0.1" />
-	<PackageVersion Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
-	<PackageVersion Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="9.0.9" />
-	<PackageVersion Include="Scrutor" Version="7.0.0" />
+    <PackageVersion Include="Castle.Core" Version="5.2.1" />
+    <PackageVersion Include="Castle.Core.AsyncInterceptor" Version="2.1.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.6" />
+    <PackageVersion Include="AutoMapper" Version="12.0.1" />
+    <PackageVersion Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="9.0.9" />
+    <PackageVersion Include="Scrutor" Version="7.0.0" />
   </ItemGroup>
 </Project>

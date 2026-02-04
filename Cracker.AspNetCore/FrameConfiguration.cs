@@ -2,17 +2,13 @@
 using Cracker.AspNetCore.AutoInject;
 using Cracker.AspNetCore.Context;
 using Cracker.AspNetCore.Interfaces;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.IdentityModel.Tokens;
 using Scrutor;
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Reflection;
-using System.Text;
 
 namespace Cracker.AspNetCore;
 
@@ -37,6 +33,11 @@ public static class FrameConfiguration
     /// 是否调用过标识，-1初始状态，等于1表示已经调用过<see cref="AddApplication"/>，等于2表示已经调用过<see cref="InitializeApplication"/>，
     /// </summary>
     private static int _execution = -1;
+
+    /// <summary>
+    /// 已加载模块程序集（对外访问）
+    /// </summary>
+    public static List<Assembly> Assemblies => LoadAssemblies;
 
     /// <summary>
     /// 添加应用程序配置，在Program.cs中调用1次
@@ -153,30 +154,6 @@ public static class FrameConfiguration
         {
             module.ConfigureServices(context);
         }
-    }
-
-    /// <summary>
-    /// 增加JWT认证
-    /// </summary>
-    /// <param name="services"></param>
-    /// <param name="configuration"></param>
-    public static void AddJwt(this IServiceCollection services, IConfiguration configuration)
-    {
-        services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-            .AddJwtBearer(options =>
-            {
-                options.TokenValidationParameters = new TokenValidationParameters
-                {
-                    ValidateIssuer = true,
-                    ValidateAudience = true,
-                    ValidateLifetime = true,
-                    ClockSkew = TimeSpan.FromSeconds(Convert.ToInt32(configuration.GetSection("Jwt")["ClockSkew"])),
-                    ValidateIssuerSigningKey = true,
-                    ValidAudience = configuration.GetSection("Jwt")["ValidAudience"],
-                    ValidIssuer = configuration.GetSection("Jwt")["ValidIssuer"],
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration.GetSection("Jwt")["IssuerSigningKey"]!))
-                };
-            });
     }
 
     /// <summary>
