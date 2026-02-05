@@ -5,12 +5,12 @@ namespace Cracker.AspNetCore.Context;
 
 public class ServiceConfigurationContext
 {
-    internal ServiceConfigurationContext(IServiceCollection services, IConfiguration configuration)
+    internal ServiceConfigurationContext(IServiceCollection services, ConfigurationManager configuration)
     {
         Services = services;
         Configuration = configuration;
     }
 
     public IServiceCollection Services { get; }
-    public IConfiguration Configuration { get; }
+    public ConfigurationManager Configuration { get; }
 }

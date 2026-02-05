@@ -42,7 +42,7 @@ public class EfCoreDbContextBase : DbContext
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {
             LambdaExpression? lambda = GetSoftDeleteQueryFitler(entityType.ClrType);
-            LambdaExpression? tenantLambda = GetSoftDeleteQueryFitler(entityType.ClrType);
+            LambdaExpression? tenantLambda = GetTenantQueryFilter(entityType.ClrType);
             if (tenantLambda != null)
             {
                 if (lambda != null)
@@ -173,7 +173,7 @@ public class EfCoreDbContextBase : DbContext
 
         var parameter = Expression.Parameter(entityType, "e");
         var property = Expression.Property(parameter, nameof(ITenant.TenantId));
-        var tenantProviderExpression = Expression.Call(Expression.Constant(this), typeof(EfCoreDbContextBase).GetMethod(nameof(GetCurrentTenantId))!);
+        var tenantProviderExpression = Expression.Call(Expression.Constant(this), typeof(EfCoreDbContextBase).GetMethod(nameof(GetCurrentTenantId), System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!);
         var condition = Expression.Equal(property, tenantProviderExpression);
         return Expression.Lambda(condition, parameter);
     }
