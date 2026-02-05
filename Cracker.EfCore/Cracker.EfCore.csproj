@@ -4,14 +4,11 @@
 		<TargetFramework>net10.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<Version>2.0.2</Version>
+		<Version>2.0.3</Version>
 		<Authors>hedonghua</Authors>
 		<Description>EFCore+MySql+Dapper通用包</Description>
 	</PropertyGroup>
 
-	<ItemGroup>
-		<PackageReference Include="Fancyx.SnowflakeId" />
-	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="Fancyx.Assemblies" />
 		<PackageReference Include="Z.EntityFramework.Plus.EFCore" />
@@ -22,6 +19,7 @@
 	<ItemGroup>
 	  <ProjectReference Include="..\Cracker.IdentityServer.Abstractions\Cracker.IdentityServer.Abstractions.csproj" />
 	  <ProjectReference Include="..\Cracker.AspNetCore\Cracker.AspNetCore.csproj" />
+	  <ProjectReference Include="..\Cracker.SnowflakeId\Cracker.SnowflakeId.csproj" />
 	</ItemGroup>
 
 </Project>

@@ -3,7 +3,7 @@ using System.Linq.Expressions;
 using Cracker.EfCore.BaseEntity;
 using Cracker.EfCore.Models;
 using Dapper;
-using Fancyx.SnowflakeId;
+using Cracker.SnowflakeId;
 using Microsoft.EntityFrameworkCore;
 
 namespace Cracker.EfCore;

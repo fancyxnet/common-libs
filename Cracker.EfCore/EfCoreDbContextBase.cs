@@ -1,7 +1,7 @@
 ﻿using Cracker.EfCore.BaseEntity;
 using Cracker.IdentityServer.Abstractions;
 using Fancyx.Assemblies;
-using Fancyx.SnowflakeId;
+using Cracker.SnowflakeId;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
