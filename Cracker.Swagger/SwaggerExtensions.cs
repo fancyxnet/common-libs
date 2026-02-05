@@ -1,4 +1,4 @@
-﻿using Fancyx.Assemblies;
+﻿using Cracker.AssemblyScanner;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,7 +15,7 @@ public static class SwaggerExtensions
     public static void AddSwaggerGenPro(this IServiceCollection services, string title, Action<SwaggerGenOptions>? setupAction = null)
     {
         var controllerType = typeof(ControllerBase);
-        var types = AssemblyLoader.All.SelectMany(x => x.ExportedTypes.Where(t => !t.IsAbstract && !t.IsInterface && t.IsClass && t.IsAssignableTo(controllerType))).ToList();
+        var types = AssemblyManager.Instance.GetAssemblies().SelectMany(x => x.ExportedTypes.Where(t => !t.IsAbstract && !t.IsInterface && t.IsClass && t.IsAssignableTo(controllerType))).ToList();
         Groups.Add(title, "v1");
         var sameNameGroups = new List<Tuple<string, string>>();
         foreach (var type in types)

@@ -1,6 +1,6 @@
-﻿using Cracker.EfCore.BaseEntity;
+﻿using Cracker.AssemblyScanner;
+using Cracker.EfCore.BaseEntity;
 using Cracker.IdentityServer.Abstractions;
-using Fancyx.Assemblies;
 using Cracker.SnowflakeId;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,7 +25,7 @@ public class EfCoreDbContextBase : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         //加载IDbContextOnModelCreating实现类
-        var modelCreatingTypes = AssemblyLoader.All.SelectMany(x => x.ExportedTypes.Where(t => !t.IsInterface && t.IsAssignableTo(_onModelType)));
+        var modelCreatingTypes = AssemblyManager.Instance.GetAssemblies().SelectMany(x => x.ExportedTypes.Where(t => !t.IsInterface && t.IsAssignableTo(_onModelType)));
         foreach (var modelCreatingType in modelCreatingTypes)
         {
             var modelCreatingInstance = Activator.CreateInstance(modelCreatingType);

@@ -1,5 +1,5 @@
-﻿using DotNetCore.CAP;
-using Fancyx.Assemblies;
+﻿using Cracker.AssemblyScanner;
+using DotNetCore.CAP;
 using Microsoft.Extensions.DependencyInjection;
 
 using StackExchange.Redis;
@@ -35,7 +35,7 @@ public static class EventBusServiceCollectionExtensions
 
         //自动以Scoped方式注册ICapSubscribe实现类
         var baseType = typeof(ICapSubscribe);
-        foreach (var assembly in AssemblyLoader.All)
+        foreach (var assembly in AssemblyManager.Instance.GetAssemblies())
         {
             IEnumerable<TypeInfo> types = assembly.DefinedTypes.Where(x => !x.IsAbstract && x.IsClass && !x.IsSealed && x != baseType && x.IsAssignableTo(baseType));
             foreach (var type in types)

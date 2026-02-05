@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-	<Version>8.4.0</Version>
+	<Version>8.4.0.1</Version>
 	<Authors>hedonghua</Authors>
 	<Description>DotNetCAP+Redis事件总线,对应官方包版本</Description>
   </PropertyGroup>
@@ -14,6 +14,9 @@
 		<PackageReference Include="DotNetCore.CAP.RedisStreams" />
 		<PackageReference Include="DotNetCore.CAP.Dashboard" />
 		<PackageReference Include="DotNetCore.CAP.MySql" />
-		<PackageReference Include="Fancyx.Assemblies" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Cracker.AssemblyScanner\Cracker.AssemblyScanner.csproj" />
 	</ItemGroup>
 </Project>
