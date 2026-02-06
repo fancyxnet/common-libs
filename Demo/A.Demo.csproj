@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Cracker.AspNetCore\Cracker.AspNetCore.csproj" />
+    <ProjectReference Include="..\Cracker.EfCore\Cracker.EfCore.csproj" />
   </ItemGroup>
 
 </Project>

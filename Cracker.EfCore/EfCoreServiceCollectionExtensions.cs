@@ -17,12 +17,15 @@ public static class EfCoreServiceCollectionExtensions
         services.Configure<EfCoreOptions>(setupAction);
 
         var connectionString = options.ConnectionString;
-        services.AddDbContext<DbContext, TDbContext>(options
+        services.AddDbContext<DbContext, TDbContext>(opt
             =>
         {
-            options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString))
-                   .UseSnakeCaseNamingConvention();
-            options.LogTo(Console.WriteLine, LogLevel.Information)
+            var c = opt.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
+            if (options.UseSnakeCaseNaming)
+            {
+                c.UseSnakeCaseNamingConvention();
+            }
+            opt.LogTo(Console.WriteLine, LogLevel.Information)
 #if DEBUG
                    .EnableSensitiveDataLogging()
 #endif
