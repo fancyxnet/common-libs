@@ -1,0 +1,17 @@
+﻿using Quartz;
+
+namespace Cracker.Scheduler;
+
+public interface IDynamicJobManager
+{
+    Task AddJobAsync<TJob>(string jobName, string jobGroup, string cronExpression,
+    Dictionary<string, object>? jobData = null, string? description = null) where TJob : IJob;
+
+    Task UpdateJobScheduleAsync(string triggerName, string triggerGroup, string newCronExpression);
+    Task PauseJobAsync(string jobName, string jobGroup);
+    Task ResumeJobAsync(string jobName, string jobGroup);
+    Task DeleteJobAsync(string jobName, string jobGroup);
+    Task TriggerJobAsync(string jobName, string jobGroup);
+    Task<List<JobInfo>> GetAllJobsAsync();
+    Task<bool> JobExistsAsync(string jobName, string jobGroup);
+}

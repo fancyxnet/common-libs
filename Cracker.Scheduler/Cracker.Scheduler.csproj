@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	<Version>1.0.0</Version>
+	<Authors>hedonghua</Authors>
+	<Description>定时任务调度器,基于Quartz.AspNetCore,自带UI动态控制</Description>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Http" />
+		<PackageReference Include="Quartz.AspNetCore" />
+		<PackageReference Include="Quartz.Serialization.SystemTextJson" />
+		<PackageReference Include="MySql.Data" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="init.sql" />
+	</ItemGroup>
+</Project>

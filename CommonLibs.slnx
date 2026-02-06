@@ -8,6 +8,7 @@
   <Project Path="Cracker.Identity/Cracker.IdentityServer.csproj" Id="1b65d010-bd24-4f40-913c-350f16a19135" />
   <Project Path="Cracker.IdentityServer.Abstractions/Cracker.IdentityServer.Abstractions.csproj" Id="a971d7e3-d1c4-4613-99dd-dc7ee847a454" />
   <Project Path="Cracker.Orleans/Cracker.Orleans.csproj" />
+  <Project Path="Cracker.Scheduler/Cracker.Scheduler.csproj" Id="e5ce4401-d5ee-425d-9a16-43d2303f9a9c" />
   <Project Path="Cracker.Serilog/Cracker.Serilog.csproj" />
   <Project Path="Cracker.SnowflakeId/Cracker.SnowflakeId.csproj" />
   <Project Path="Cracker.Storage/Cracker.Storage.csproj" />
