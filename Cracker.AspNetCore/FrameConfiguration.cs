@@ -55,7 +55,8 @@ public static class FrameConfiguration
         var services = builder.Services;
         var configuration = builder.Configuration;
 
-        services.AddControllers().AddNewtonsoftJson();
+        services.AddOptions();
+        services.AddControllers();
         services.AddMemoryCache();
         services.AddHttpContextAccessor();
         services.AddConnections();

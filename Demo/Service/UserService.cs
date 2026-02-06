@@ -1,6 +1,8 @@
-﻿namespace A.Demo.Service
+﻿using Cracker.AspNetCore.Interfaces;
+
+namespace A.Demo.Service
 {
-    public class UserService : IUserService
+    public class UserService : IUserService, IScopedDependency
     {
         public Task<string> GetUserNameAsync(long id)
         {
