@@ -7,6 +7,5 @@ public class SchedulerOptions
     public bool AutoCreatedTable { get; set; }
     public Action<SchedulerTaskConfiguration>? Configure { get; set; }
     public string PathBase { get; set; } = "/CrackerScheduler";
-    public string? Username { get; set; }
-    public string? Password { get; set; }
+    public Func<IServiceProvider, string, bool> ApiHasAccess { get; set; } = (p, m) => true;
 }

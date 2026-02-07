@@ -1,4 +1,5 @@
-﻿using Quartz;
+﻿using Cracker.Scheduler.Models;
+using Quartz;
 using Quartz.Impl.Matchers;
 
 namespace Cracker.Scheduler;
@@ -18,7 +19,7 @@ internal class DynamicJobManager : IDynamicJobManager
     }
 
     public async Task AddJobAsync<TJob>(string jobName, string jobGroup, string cronExpression,
-        Dictionary<string, object>? jobData = null, string? description = null) where TJob : IJob
+        Dictionary<string, object>? jobData = null, string? description = null) where TJob : JobBase
     {
         var scheduler = await GetSchedulerAsync();
         var jobKey = new JobKey(jobName, jobGroup);
@@ -37,6 +38,43 @@ internal class DynamicJobManager : IDynamicJobManager
             map.ClearDirtyFlag();
         }
         var job = JobBuilder.Create<TJob>()
+            .WithIdentity(jobKey)
+            .StoreDurably()
+            .WithDescription(description)
+            .UsingJobData(map)
+            .Build();
+
+        // 创建触发器
+        var trigger = TriggerBuilder.Create()
+            .WithIdentity($"{jobName}_trigger", jobGroup)
+            .WithCronSchedule(cronExpression, x => x
+                .InTimeZone(TimeZoneInfo.Local))
+            .ForJob(jobKey)
+            .Build();
+
+        await scheduler.ScheduleJob(job, trigger);
+    }
+
+    public async Task AddJobAsync(Type jobType, string jobName, string jobGroup, string cronExpression,
+    Dictionary<string, object>? jobData = null, string? description = null)
+    {
+        var scheduler = await GetSchedulerAsync();
+        var jobKey = new JobKey(jobName, jobGroup);
+
+        // 检查作业是否已存在
+        if (await scheduler.CheckExists(jobKey))
+        {
+            throw new InvalidOperationException($"Job '{jobName}' in group '{jobGroup}' already exists");
+        }
+
+        // 创建作业
+        JobDataMap map = [];
+        if (jobData != null)
+        {
+            map.PutAll(jobData);
+            map.ClearDirtyFlag();
+        }
+        var job = JobBuilder.Create(jobType)
             .WithIdentity(jobKey)
             .StoreDurably()
             .WithDescription(description)

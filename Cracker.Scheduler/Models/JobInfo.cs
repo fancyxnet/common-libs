@@ -1,4 +1,4 @@
-﻿namespace Cracker.Scheduler;
+﻿namespace Cracker.Scheduler.Models;
 
 public class JobInfo
 {

@@ -19,4 +19,8 @@
 	<ItemGroup>
 		<EmbeddedResource Include="init.sql" />
 	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Cracker.AssemblyScanner\Cracker.AssemblyScanner.csproj" />
+	</ItemGroup>
 </Project>

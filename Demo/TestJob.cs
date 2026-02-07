@@ -1,10 +1,10 @@
-﻿using Quartz;
+﻿using Cracker.Scheduler;
 
 namespace A.Demo
 {
-    public class TestJob : IJob
+    public class TestJob : JobBase
     {
-        public async Task Execute(IJobExecutionContext context)
+        public async override Task Invoke(JobRunningContext context)
         {
             Console.WriteLine("hello world:{0}", DateTime.Now.ToString());
         }

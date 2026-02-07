@@ -5,7 +5,7 @@ using Cracker.AssemblyScanner;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-AssemblyManager.Instance.Initialize(options => { options.CustomFilter = a => a.FullName == "A.Demo"; });
+AssemblyManager.Instance.Initialize(options => { options.AssemblyPrefixes = ["A.Demo"]; });
 
 var builder = WebApplication.CreateBuilder(args);
 
