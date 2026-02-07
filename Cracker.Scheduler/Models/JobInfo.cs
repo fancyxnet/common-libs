@@ -11,4 +11,5 @@ public class JobInfo
     public DateTime? NextFireTime { get; set; }
     public DateTime? LastFireTime { get; set; }
     public string? Description { get; set; }
+    public string? CronExpression { get; set; }
 }

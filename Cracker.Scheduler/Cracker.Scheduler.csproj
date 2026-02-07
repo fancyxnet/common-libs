@@ -18,6 +18,7 @@
 
 	<ItemGroup>
 		<EmbeddedResource Include="init.sql" />
+		<EmbeddedResource Include="Templates/index.html" />
 	</ItemGroup>
 
 	<ItemGroup>

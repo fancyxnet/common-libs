@@ -26,8 +26,8 @@ namespace A.Demo
                 options.Configure = o =>
                 {
                     //o.AddJob<TestJob>("0/5 * * * * ?");
-                    o.AddExeApiJob("0/5 * * * * ?", "test1", "GET", "https://www.baidu.com");
-                    o.AddExeApiJob("0/5 * * * * ?", "test2", "GET", "https://www.baidu.com");
+                    //o.AddExeApiJob("0/5 * * * * ?", "test1", "GET", "https://www.baidu.com");
+                    //o.AddExeApiJob("0/5 * * * * ?", "test2", "GET", "https://www.baidu.com");
                 };
             });
         }

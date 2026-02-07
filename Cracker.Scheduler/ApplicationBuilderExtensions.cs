@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Quartz;
+using System.Reflection;
+using System.Text;
 using System.Text.Json;
 
 namespace Cracker.Scheduler;
@@ -16,7 +18,6 @@ public static class ApplicationBuilderExtensions
         ["PauseJob"] = (jobManager, name, group) => jobManager.PauseJobAsync(name, group),
         ["ResumeJob"] = (jobManager, name, group) => jobManager.ResumeJobAsync(name, group),
         ["DeleteJob"] = (jobManager, name, group) => jobManager.DeleteJobAsync(name, group),
-        ["TriggerJob"] = (jobManager, name, group) => jobManager.TriggerJobAsync(name, group),
     };
 
     public static void UseSchedulerDashboard(this IApplicationBuilder app)
@@ -31,7 +32,7 @@ public static class ApplicationBuilderExtensions
                     if (ctx.Request.Method == "POST")
                     {
                         var method = ctx.Request.Path.ToString().Replace(options.PathBase, "").Trim('/');
-                        if (!options.ApiHasAccess(app.ApplicationServices, method))
+                        if (!options.ApiHasAccess(ctx, method))
                         {
                             ctx.Response.StatusCode = 403;
                             return;
@@ -103,7 +104,8 @@ public static class ApplicationBuilderExtensions
                                 await OperateJobAsync(ctx, jobManager, "DeleteJob", name, group);
                                 return;
                             case "TriggerJob":
-                                await OperateJobAsync(ctx, jobManager, "TriggerJob", name, group);
+                                var triggerJobMap = await ReadFromJsonAsync<Dictionary<string, object?>>(ctx);
+                                await OperateJobAsync(ctx, jobManager, "TriggerJob", name, group, triggerJobMap);
                                 return;
                             case "JobExists":
                                 if (string.IsNullOrEmpty(name))
@@ -119,7 +121,7 @@ public static class ApplicationBuilderExtensions
                     }
                     else if (ctx.Request.Method == "GET" && ctx.Request.Path == options.PathBase)
                     {
-                        await RenderDashboardAsync(ctx);
+                        await RenderDashboardAsync(ctx, options.PathBase);
                         return;
                     }
                 }
@@ -134,14 +136,21 @@ public static class ApplicationBuilderExtensions
         });
     }
 
-    private async static Task OperateJobAsync(HttpContext ctx, IDynamicJobManager jobManager, string method, string name, string group)
+    private async static Task OperateJobAsync(HttpContext ctx, IDynamicJobManager jobManager, string method, string name, string group, Dictionary<string, object?>? data = null)
     {
         if (string.IsNullOrEmpty(name))
         {
             ctx.Response.StatusCode = 400;
             return;
         }
-        await OperationJobMap[method].Invoke(jobManager, name, group);
+        if (method == "TriggerJob")
+        {
+            await jobManager.TriggerJobAsync(name, group, data);
+        }
+        else
+        {
+            await OperationJobMap[method].Invoke(jobManager, name, group);
+        }
         await OkAsync(ctx);
     }
 
@@ -158,8 +167,22 @@ public static class ApplicationBuilderExtensions
         return JsonSerializer.Deserialize<T>(body);
     }
 
-    private async static Task RenderDashboardAsync(HttpContext ctx)
+    private async static Task RenderDashboardAsync(HttpContext ctx, string pathBase)
     {
+        Assembly assembly = Assembly.GetExecutingAssembly();
+        string? name = assembly.GetManifestResourceNames().FirstOrDefault(x => x.EndsWith("index.html"));
+        if (string.IsNullOrWhiteSpace(name)) return;
 
+        using var stream = assembly.GetManifestResourceStream(name);
+        if (stream == null)
+        {
+            throw new FileNotFoundException($"找不到内嵌资源: {name}");
+        }
+
+        using var reader = new StreamReader(stream, Encoding.UTF8);
+        string html = reader.ReadToEnd().Replace("#{PATH_BASE}", pathBase);
+        ctx.Response.StatusCode = 200;
+        ctx.Response.ContentType = "text/html;charset=utf8";
+        await ctx.Response.WriteAsync(html);
     }
 }

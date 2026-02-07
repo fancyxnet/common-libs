@@ -11,11 +11,9 @@ public class SchedulerTaskConfiguration
 
     public IServiceCollectionQuartzConfigurator ServiceCollectionQuartzConfigurator { get; }
 
-    public void AddJob<T>(string cron, string? key = null, string group = "DEFAULT",
+    public void AddJob<T>(string cron, string key, string group = "DEFAULT",
         Dictionary<string, object>? jobData = null, string? description = null) where T : JobBase
     {
-        key ??= nameof(T);
-
         JobKey jobKey = new JobKey(key, group); ;
         TriggerKey triggerKey = new TriggerKey($"{key}_trigger", group);
         JobDataMap map = [];

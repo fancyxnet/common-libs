@@ -148,14 +148,22 @@ internal class DynamicJobManager : IDynamicJobManager
         }
     }
 
-    public async Task TriggerJobAsync(string jobName, string jobGroup)
+    public async Task TriggerJobAsync(string jobName, string jobGroup, Dictionary<string, object?>? data = null)
     {
         var scheduler = await GetSchedulerAsync();
         var jobKey = new JobKey(jobName, jobGroup);
 
         if (await scheduler.CheckExists(jobKey))
         {
-            await scheduler.TriggerJob(jobKey);
+            JobDataMap map = [];
+            if (data != null)
+            {
+                foreach (var item in data)
+                {
+                    map.Add(item.Key, item.Value);
+                }
+            }
+            await scheduler.TriggerJob(jobKey, map);
         }
     }
 
@@ -179,6 +187,12 @@ internal class DynamicJobManager : IDynamicJobManager
                 {
                     var state = await scheduler.GetTriggerState(trigger.Key);
                     var nextFireTime = trigger.GetNextFireTimeUtc();
+                    string? cronExpression = string.Empty;
+
+                    if (trigger is ICronTrigger cronTrigger)
+                    {
+                        cronExpression = cronTrigger.CronExpressionString;
+                    }
 
                     jobs.Add(new JobInfo
                     {
@@ -190,7 +204,8 @@ internal class DynamicJobManager : IDynamicJobManager
                         State = state.ToString(),
                         NextFireTime = nextFireTime?.LocalDateTime,
                         Description = detail.Description,
-                        LastFireTime = trigger.GetPreviousFireTimeUtc()?.LocalDateTime
+                        LastFireTime = trigger.GetPreviousFireTimeUtc()?.LocalDateTime,
+                        CronExpression = cronExpression,
                     });
                 }
             }

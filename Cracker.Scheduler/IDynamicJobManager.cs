@@ -12,7 +12,7 @@ public interface IDynamicJobManager
     Task PauseJobAsync(string jobName, string jobGroup);
     Task ResumeJobAsync(string jobName, string jobGroup);
     Task DeleteJobAsync(string jobName, string jobGroup);
-    Task TriggerJobAsync(string jobName, string jobGroup);
+    Task TriggerJobAsync(string jobName, string jobGroup, Dictionary<string, object?>? data = null);
     Task<List<JobInfo>> GetAllJobsAsync();
     Task<bool> JobExistsAsync(string jobName, string jobGroup);
 }

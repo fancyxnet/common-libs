@@ -1,4 +1,6 @@
-﻿namespace Cracker.Scheduler;
+﻿using Microsoft.AspNetCore.Http;
+
+namespace Cracker.Scheduler;
 
 public class SchedulerOptions
 {
@@ -7,5 +9,5 @@ public class SchedulerOptions
     public bool AutoCreatedTable { get; set; }
     public Action<SchedulerTaskConfiguration>? Configure { get; set; }
     public string PathBase { get; set; } = "/CrackerScheduler";
-    public Func<IServiceProvider, string, bool> ApiHasAccess { get; set; } = (p, m) => true;
+    public Func<HttpContext, string, bool> ApiHasAccess { get; set; } = (p, m) => true;
 }
