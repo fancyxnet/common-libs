@@ -35,7 +35,7 @@ public class SchedulerTaskConfiguration
 
     public void AddExeApiJob(string cron, string key, string method, string api, string group = "DEFAULT", string? body = null, string? description = null)
     {
-        JobKey jobKey = new JobKey(key, group); ;
+        JobKey jobKey = new JobKey(key, group);
         TriggerKey triggerKey = new TriggerKey($"{key}_trigger", group);
 
         JobDataMap map = [];

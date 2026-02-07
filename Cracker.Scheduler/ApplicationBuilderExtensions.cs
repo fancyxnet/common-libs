@@ -72,6 +72,23 @@ public static class ApplicationBuilderExtensions
                                 await jobManager.AddJobAsync(jobClassType, addJobReq.JobName, addJobReq.JobGroup, addJobReq.CronExpression, addJobReq.JobData, addJobReq.Description);
                                 await OkAsync(ctx);
                                 return;
+                            case "AddExeApiJob":
+                                var addExeApiJobReq = await ReadFromJsonAsync<AddExeApiJobRequest>(ctx);
+                                if (addExeApiJobReq == null)
+                                {
+                                    ctx.Response.StatusCode = 400;
+                                    return;
+                                }
+                                var (ok3, err3) = addExeApiJobReq.Validate();
+                                if (!ok3)
+                                {
+                                    ctx.Response.StatusCode = 400;
+                                    await ctx.Response.WriteAsync(err3);
+                                    return;
+                                }
+                                await jobManager.AddExeApiJob(addExeApiJobReq.JobName, addExeApiJobReq.JobGroup, addExeApiJobReq.CronExpression, addExeApiJobReq.Method, addExeApiJobReq.Api, addExeApiJobReq.Body, addExeApiJobReq.Description);
+                                await OkAsync(ctx);
+                                return;
                             case "UpdateJobSchedule":
                                 var updateJobReq = await ReadFromJsonAsync<UpdateJobScheduleRequest>(ctx);
                                 if (updateJobReq == null)

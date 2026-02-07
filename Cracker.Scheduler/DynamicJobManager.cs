@@ -194,6 +194,14 @@ internal class DynamicJobManager : IDynamicJobManager
                         cronExpression = cronTrigger.CronExpressionString;
                     }
 
+                    // 获取 JobDataMap
+                    var jobDataMap = detail?.JobDataMap ?? trigger.JobDataMap;
+                    var jobData = new Dictionary<string, object?>();
+                    foreach (var key in jobDataMap.Keys)
+                    {
+                        jobData[key] = jobDataMap[key];
+                    }
+
                     jobs.Add(new JobInfo
                     {
                         JobName = jobKey.Name,
@@ -206,6 +214,7 @@ internal class DynamicJobManager : IDynamicJobManager
                         Description = detail.Description,
                         LastFireTime = trigger.GetPreviousFireTimeUtc()?.LocalDateTime,
                         CronExpression = cronExpression,
+                        JobData = jobData
                     });
                 }
             }
@@ -219,5 +228,41 @@ internal class DynamicJobManager : IDynamicJobManager
         var scheduler = await GetSchedulerAsync();
         var jobKey = new JobKey(jobName, jobGroup);
         return await scheduler.CheckExists(jobKey);
+    }
+
+    public async Task AddExeApiJob(string jobName, string jobGroup, string cronExpression, string method, string api, string? body = null, string? description = null)
+    {
+        var scheduler = await GetSchedulerAsync();
+        var jobKey = new JobKey(jobName, jobGroup);
+
+        // 检查作业是否已存在
+        if (await scheduler.CheckExists(jobKey))
+        {
+            throw new InvalidOperationException($"Job '{jobName}' in group '{jobGroup}' already exists");
+        }
+
+        JobDataMap map = [];
+        map.Put(JobDataKeyConstants.JOB_TYPE, JobDataKeyConstants.JOB_TYPE_VALUE);
+        map.Put(JobDataKeyConstants.JOB_EXE_API, api);
+        map.Put(JobDataKeyConstants.JOB_EXE_API_METHOD, method);
+        map.Put(JobDataKeyConstants.JOB_EXE_API_BODY, body);
+
+        // 创建作业
+        var job = JobBuilder.Create<ExeApiJob>()
+            .WithIdentity(jobKey)
+            .StoreDurably()
+            .WithDescription(description)
+            .UsingJobData(map)
+            .Build();
+
+        // 创建触发器
+        var trigger = TriggerBuilder.Create()
+            .WithIdentity($"{jobName}_trigger", jobGroup)
+            .WithCronSchedule(cronExpression, x => x
+                .InTimeZone(TimeZoneInfo.Local))
+            .ForJob(jobKey)
+            .Build();
+
+        await scheduler.ScheduleJob(job, trigger);
     }
 }

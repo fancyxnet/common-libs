@@ -1,4 +1,4 @@
-﻿using Quartz;
+using Quartz;
 
 namespace Cracker.Scheduler;
 
@@ -25,6 +25,11 @@ public class JobRunningContext
     public object? Get(string key)
     {
         return _ctx.Get(key);
+    }
+
+    public object? GetFromJobDataMap(string key)
+    {
+        return _ctx.MergedJobDataMap.TryGetValue(key, out object? value) ? value : null;
     }
 }
 

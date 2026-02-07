@@ -12,4 +12,5 @@ public class JobInfo
     public DateTime? LastFireTime { get; set; }
     public string? Description { get; set; }
     public string? CronExpression { get; set; }
+    public Dictionary<string, object?>? JobData { get; set; }
 }

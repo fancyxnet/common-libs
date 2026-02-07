@@ -12,18 +12,116 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
     <style>
+        .table {
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
         .table th, .table td {
             vertical-align: middle;
+            white-space: nowrap;
+            padding: 0.5rem;
+        }
+
+        .table th {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* 操作按钮样式优化 */
+        .table .btn {
+            font-size: 0.8125rem;
+            padding: 0.25rem 0.5rem;
+        }
+
+        .table .btn-sm {
+            padding: 0.1875rem 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        /* 表格容器横向滚动 */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        /* 状态徽章优化 */
+        .badge {
+            font-size: 0.75rem;
+            padding: 0.35em 0.65em;
         }
 
         .pagination {
             justify-content: center;
+        }
+
+        .pagination .page-link {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        /* 筛选卡片样式优化 */
+        .filter-card .card-body {
+            padding: 0.75rem;
+        }
+
+        .filter-card .form-label,
+        .filter-card .form-control,
+        .filter-card .form-select {
+            font-size: 0.8125rem;
+        }
+
+        .filter-card .btn {
+            font-size: 0.8125rem;
+            padding: 0.375rem 0.75rem;
+        }
+
+        /* 按钮大小优化 */
+        #btn-add {
+            font-size: 0.875rem;
+            padding: 0.375rem 0.75rem;
         }
     </style>
 </head>
 <body class="bg-light">
     <div class="container py-4">
         <h2 class="mb-4">定时任务管理</h2>
+
+        <!-- 筛选区域 -->
+        <div class="card filter-card mb-3">
+            <div class="card-body">
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-4">
+                        <label for="filter-name" class="form-label">名称</label>
+                        <input type="text" class="form-control" id="filter-name" placeholder="任务名称/触发器名称">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="filter-state" class="form-label">状态</label>
+                        <select class="form-select" id="filter-state">
+                            <option value="">全部</option>
+                            <option value="Normal">Normal</option>
+                            <option value="Paused">Paused</option>
+                            <option value="Complete">Complete</option>
+                            <option value="Error">Error</option>
+                            <option value="Blocked">Blocked</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="filter-type" class="form-label">任务类型</label>
+                        <select class="form-select" id="filter-type">
+                            <option value="">全部</option>
+                            <option value="api">API调度</option>
+                            <option value="other">其它</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary flex-grow-1" id="btn-search">查询</button>
+                            <button class="btn btn-outline-secondary" id="btn-reset">重置</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- 新增按钮 -->
         <div class="d-flex justify-content-end mb-3">
@@ -88,6 +186,39 @@
                                 <input type="text" class="form-control" id="CronExpression" placeholder="例如: 0/5 * * * ?" required>
                             </div>
                             <div class="col-md-6">
+                                <label for="JobTypeSelect" class="form-label">任务类型 *</label>
+                                <select class="form-select" id="JobTypeSelect" required>
+                                    <option value="">请选择</option>
+                                    <option value="api">API调度</option>
+                                    <option value="other">其它</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- API调度参数 -->
+                        <div id="api-params" class="row g-3 mt-2" style="display: none;">
+                            <div class="col-md-6">
+                                <label for="ApiMethod" class="form-label">请求方法 *</label>
+                                <select class="form-select" id="ApiMethod">
+                                    <option value="">请选择</option>
+                                    <option value="GET">GET</option>
+                                    <option value="POST">POST</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="ApiUrl" class="form-label">API地址 *</label>
+                                <input type="text" class="form-control" id="ApiUrl" placeholder="https://example.com/api">
+                            </div>
+                            <div class="col-12">
+                                <label for="ApiBody" class="form-label">请求体 (JSON)</label>
+                                <textarea class="form-control" id="ApiBody" rows="3" placeholder='{"key": "value"}'></textarea>
+                                <div class="form-text">可选，JSON格式的请求体</div>
+                            </div>
+                        </div>
+
+                        <!-- 其它任务参数 -->
+                        <div id="other-params" class="row g-3 mt-2" style="display: none;">
+                            <div class="col-md-6">
                                 <label for="JobClassFullName" class="form-label">任务类全名 *</label>
                                 <input type="text" class="form-control" id="JobClassFullName" placeholder="例如: MyNamespace.MyJob" required>
                             </div>
@@ -96,6 +227,9 @@
                                 <textarea class="form-control" id="JobData" rows="3" placeholder='{"key": "value"}'></textarea>
                                 <div class="form-text">可选，JSON格式的键值对</div>
                             </div>
+                        </div>
+
+                        <div class="row g-3 mt-2">
                             <div class="col-12">
                                 <label for="Description" class="form-label">描述</label>
                                 <textarea class="form-control" id="Description" rows="2"></textarea>
@@ -172,6 +306,24 @@
         </div>
     </div>
 
+    <!-- JobData 弹窗 -->
+    <div class="modal fade" id="jobDataModal" tabindex="-1" aria-labelledby="jobDataModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">任务数据 (JobData)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <pre id="jobDataContent" class="bg-light p-3 rounded" style="max-height: 400px; overflow-y: auto;"></pre>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast 提示容器 -->
     <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
         <div id="toastContainer"></div>
@@ -179,10 +331,11 @@
 
     <script>
         $(function () {
-            const API_GET_JOBS = '#{PATH_BASE}/JobList';        
-            const API_ADD_JOB = '#{PATH_BASE}/AddJob';       
-            const API_UPDATE_JOB = '#{PATH_BASE}/UpdateJobSchedule';     
-            const API_DELETE_JOB = '#{PATH_BASE}/DeleteJob';   
+            const API_GET_JOBS = '#{PATH_BASE}/JobList';
+            const API_ADD_JOB = '#{PATH_BASE}/AddJob';
+            const API_ADD_API_JOB = '#{PATH_BASE}/AddExeApiJob';
+            const API_UPDATE_JOB = '#{PATH_BASE}/UpdateJobSchedule';
+            const API_DELETE_JOB = '#{PATH_BASE}/DeleteJob';
             const API_PAUSE_JOB = '#{PATH_BASE}/PauseJob';      // 暂停
             const API_RESUME_JOB = '#{PATH_BASE}/ResumeJob';      // 恢复
             const API_TRIGGER_JOB = '#{PATH_BASE}/TriggerJob';      // 触发一次
@@ -190,6 +343,7 @@
             let jobs = [];
             const pageSize = 5;
             let currentPage = 1;
+            let filteredJobs = [];
 
             // 加载任务列表
             function loadJobs() {
@@ -199,8 +353,7 @@
                     dataType: 'json',
                     success: function (data) {
                         jobs = data || [];
-                        renderTable();
-                        setupPagination();
+                        applyFilters();
                     },
                     error: function (xhr, status, error) {
                         showToast('加载任务失败：' + (xhr.responseText || error), 'danger');
@@ -209,13 +362,66 @@
                 });
             }
 
+            // 应用筛选条件
+            function applyFilters() {
+                const nameFilter = $('#filter-name').val().trim().toLowerCase();
+                const stateFilter = $('#filter-state').val();
+                const typeFilter = $('#filter-type').val();
+
+                filteredJobs = jobs.filter(job => {
+                    // 名称筛选（任务名称或触发器名称）
+                    if (nameFilter) {
+                        const jobNameMatch = job.JobName && job.JobName.toLowerCase().includes(nameFilter);
+                        const triggerNameMatch = job.TriggerName && job.TriggerName.toLowerCase().includes(nameFilter);
+                        if (!jobNameMatch && !triggerNameMatch) return false;
+                    }
+
+                    // 状态筛选
+                    if (stateFilter && job.State !== stateFilter) return false;
+
+                    // 任务类型筛选
+                    if (typeFilter) {
+                        const isApiJob = job.JobType === 'ExeApiJob';
+                        if (typeFilter === 'api' && !isApiJob) return false;
+                        if (typeFilter === 'other' && isApiJob) return false;
+                    }
+
+                    return true;
+                });
+
+                currentPage = 1;
+                renderTable();
+                setupPagination();
+            }
+
+            // 查询按钮
+            $('#btn-search').on('click', function () {
+                applyFilters();
+            });
+
+            // 重置按钮
+            $('#btn-reset').on('click', function () {
+                $('#filter-name').val('');
+                $('#filter-state').val('');
+                $('#filter-type').val('');
+                applyFilters();
+            });
+
             // 新增任务表单提交
             $('#job-form').on('submit', function (e) {
                 e.preventDefault();
+                const jobType = $('#JobTypeSelect').val();
+
+                if (!jobType) {
+                    showToast('请选择任务类型', 'warning');
+                    return;
+                }
+
                 const job = buildAddJobFromForm();
+                const apiUrl = jobType === 'api' ? API_ADD_API_JOB : API_ADD_JOB;
 
                 $.ajax({
-                    url: API_ADD_JOB,
+                    url: apiUrl,
                     method: 'POST',
                     contentType: 'application/json',
                     data: JSON.stringify(job),
@@ -263,7 +469,7 @@
             $(document).on('click', '.btn-delete', function () {
                 if (!confirm('确定要删除该任务吗？')) return;
                 const index = $(this).data('index');
-                const job = jobs[index];
+                const job = filteredJobs[index];
 
                 $.ajax({
                     url: API_DELETE_JOB + '?name=' + encodeURIComponent(job.JobName) + '&group=' + encodeURIComponent(job.JobGroup || ''),
@@ -285,7 +491,7 @@
             // 暂停
             $(document).on('click', '.btn-pause', function () {
                 const index = $(this).data('index');
-                const job = jobs[index];
+                const job = filteredJobs[index];
 
                 $.ajax({
                     url: API_PAUSE_JOB + '?name=' + encodeURIComponent(job.JobName) + '&group=' + encodeURIComponent(job.JobGroup || ''),
@@ -307,7 +513,7 @@
             // 恢复
             $(document).on('click', '.btn-resume', function () {
                 const index = $(this).data('index');
-                const job = jobs[index];
+                const job = filteredJobs[index];
 
                 $.ajax({
                     url: API_RESUME_JOB + '?name=' + encodeURIComponent(job.JobName) + '&group=' + encodeURIComponent(job.JobGroup || ''),
@@ -329,7 +535,7 @@
             // 编辑
             $(document).on('click', '.btn-edit', function () {
                 const index = $(this).data('index');
-                const job = jobs[index];
+                const job = filteredJobs[index];
                 $('#edit-job-name').val(job.JobName);
                 $('#edit-job-group').val(job.JobGroup || '');
                 $('#EditTriggerName').val(job.TriggerName);
@@ -342,11 +548,24 @@
             // 手动触发
             $(document).on('click', '.btn-trigger', function () {
                 const index = $(this).data('index');
-                const job = jobs[index];
+                const job = filteredJobs[index];
                 $('#trigger-job-name').val(job.JobName);
                 $('#trigger-job-group').val(job.JobGroup || '');
                 $('#TriggerJobData').val('');
                 const modal = new bootstrap.Modal(document.getElementById('triggerModal'));
+                modal.show();
+            });
+
+            // 查看 JobData
+            $(document).on('click', '.btn-jobdata', function () {
+                const index = $(this).data('index');
+                const job = filteredJobs[index];
+                const jobData = job.JobData;
+                const content = jobData && Object.keys(jobData).length > 0
+                    ? JSON.stringify(jobData, null, 2)
+                    : '(暂无数据)';
+                $('#jobDataContent').text(content);
+                const modal = new bootstrap.Modal(document.getElementById('jobDataModal'));
                 modal.show();
             });
 
@@ -355,11 +574,35 @@
                 resetAddForm();
             });
 
+            // 任务类型切换
+            $('#JobTypeSelect').on('change', function () {
+                const type = $(this).val();
+                if (type === 'api') {
+                    $('#api-params').show();
+                    $('#other-params').hide();
+                    $('#ApiMethod').attr('required', 'required');
+                    $('#ApiUrl').attr('required', 'required');
+                    $('#JobClassFullName').removeAttr('required');
+                } else if (type === 'other') {
+                    $('#api-params').hide();
+                    $('#other-params').show();
+                    $('#ApiMethod').removeAttr('required');
+                    $('#ApiUrl').removeAttr('required');
+                    $('#JobClassFullName').attr('required', 'required');
+                } else {
+                    $('#api-params').hide();
+                    $('#other-params').hide();
+                    $('#ApiMethod').removeAttr('required');
+                    $('#ApiUrl').removeAttr('required');
+                    $('#JobClassFullName').removeAttr('required');
+                }
+            });
+
             // 渲染表格（当前页）
             function renderTable() {
                 const start = (currentPage - 1) * pageSize;
                 const end = start + pageSize;
-                const pageJobs = jobs.slice(start, end);
+                const pageJobs = filteredJobs.slice(start, end);
 
                 const tbody = $('#job-list');
                 tbody.empty();
@@ -388,6 +631,7 @@
               <td>${lastFire}</td>
               <td>${escapeHtml(desc)}</td>
               <td>
+                <button class="btn btn-sm btn-outline-secondary btn-jobdata" data-index="${globalIndex}">数据</button>
                 <button class="btn btn-sm btn-outline-primary btn-edit" data-index="${globalIndex}">编辑</button>
                 <button class="btn btn-sm btn-outline-info btn-trigger" data-index="${globalIndex}">触发</button>
                 ${job.State === 'Paused'
@@ -404,7 +648,7 @@
 
             // 分页
             function setupPagination() {
-                const totalPages = Math.ceil(jobs.length / pageSize);
+                const totalPages = Math.ceil(filteredJobs.length / pageSize);
                 const pagination = $('#pagination');
                 pagination.empty();
 
@@ -439,24 +683,40 @@
 
             // 表单工具 - 构建新增任务请求对象
             function buildAddJobFromForm() {
-                const jobDataStr = $('#JobData').val().trim();
-                let jobData = null;
-                if (jobDataStr) {
-                    try {
-                        jobData = JSON.parse(jobDataStr);
-                    } catch (e) {
-                        console.error('JobData JSON解析失败:', e);
-                    }
-                }
+                const jobType = $('#JobTypeSelect').val();
 
-                return {
-                    jobName: $('#JobName').val().trim(),
-                    jobGroup: $('#JobGroup').val().trim() || 'DEFAULT',
-                    cronExpression: $('#CronExpression').val().trim(),
-                    jobClassFullName: $('#JobClassFullName').val().trim(),
-                    jobData: jobData,
-                    description: $('#Description').val().trim() || null
-                };
+                if (jobType === 'api') {
+                    // API调度任务
+                    return {
+                        jobName: $('#JobName').val().trim(),
+                        jobGroup: $('#JobGroup').val().trim() || 'DEFAULT',
+                        cronExpression: $('#CronExpression').val().trim(),
+                        description: $('#Description').val().trim() || null,
+                        method: $('#ApiMethod').val(),
+                        api: $('#ApiUrl').val().trim(),
+                        body: $('#ApiBody').val().trim() || null
+                    };
+                } else {
+                    // 其它任务
+                    const jobDataStr = $('#JobData').val().trim();
+                    let jobData = null;
+                    if (jobDataStr) {
+                        try {
+                            jobData = JSON.parse(jobDataStr);
+                        } catch (e) {
+                            console.error('JobData JSON解析失败:', e);
+                        }
+                    }
+
+                    return {
+                        jobName: $('#JobName').val().trim(),
+                        jobGroup: $('#JobGroup').val().trim() || 'DEFAULT',
+                        cronExpression: $('#CronExpression').val().trim(),
+                        jobClassFullName: $('#JobClassFullName').val().trim(),
+                        jobData: jobData,
+                        description: $('#Description').val().trim() || null
+                    };
+                }
             }
 
             // 表单工具 - 构建更新任务请求对象
@@ -471,6 +731,11 @@
             function resetAddForm() {
                 $('#job-form')[0].reset();
                 $('#JobGroup').val('DEFAULT');
+                $('#api-params').hide();
+                $('#other-params').hide();
+                $('#ApiMethod').removeAttr('required');
+                $('#ApiUrl').removeAttr('required');
+                $('#JobClassFullName').removeAttr('required');
             }
 
             // 手动触发表单提交
