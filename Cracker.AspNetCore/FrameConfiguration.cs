@@ -56,7 +56,6 @@ public static class FrameConfiguration
         var configuration = builder.Configuration;
 
         services.AddOptions();
-        services.AddControllers();
         services.AddMemoryCache();
         services.AddHttpContextAccessor();
         services.AddConnections();
