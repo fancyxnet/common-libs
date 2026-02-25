@@ -4,7 +4,7 @@
 		<TargetFramework>net10.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<Version>2.0.4</Version>
+		<Version>2.0.6</Version>
 		<Authors>hedonghua</Authors>
 		<Description>EFCore+MySql+Dapper通用包</Description>
 	</PropertyGroup>
@@ -16,7 +16,6 @@
 		<PackageReference Include="Dapper" />
 	</ItemGroup>
 	<ItemGroup>
-	  <ProjectReference Include="..\Cracker.AssemblyScanner\Cracker.AssemblyScanner.csproj" />
 	  <ProjectReference Include="..\Cracker.IdentityServer.Abstractions\Cracker.IdentityServer.Abstractions.csproj" />
 	  <ProjectReference Include="..\Cracker.AspNetCore\Cracker.AspNetCore.csproj" />
 	  <ProjectReference Include="..\Cracker.SnowflakeId\Cracker.SnowflakeId.csproj" />
